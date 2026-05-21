@@ -1,0 +1,39 @@
+{% extends 'student/base.html' %}
+
+{% block title %}
+Student Registration Form
+{% endblock %}
+
+{% block content %}
+    <div class="form-control w-50 align-center d-block mx-auto">
+        <h2>Register Here</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                {% for field in form %}
+                    {% if field.name != "terms_condition" %}
+                        <p>
+                            {{ field.label_tag }}<br>
+                            {{ field }}
+                        </p>
+                    {% endif %}
+                {% endfor %}
+
+                <!-- Custom layout for Terms & Conditions -->
+                <div class="terms-wrapper">
+                    {{ form.terms_condition }}  <!-- Checkbox first -->
+                    {{ form.terms_condition.label_tag }} <!-- Label second -->
+                </div>
+
+            <button type="submit" class="btn btn-primary">Update Form</button>
+
+        </form>
+    </div>
+{% endblock %}

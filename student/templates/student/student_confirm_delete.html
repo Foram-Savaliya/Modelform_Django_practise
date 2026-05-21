@@ -1,0 +1,41 @@
+{% extends 'student/base.html' %}
+
+{% block title %}
+Login to blog
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card card-custom">
+                <div class="header-destructive">
+                    <h3 class="mb-0">Wait! One Last Look?</h3>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-center text-muted">You are about to permanently delete:</p>
+
+                    <div class="preview-item">
+                        <h4 class="mb-1">{{ student.title }}</h4>
+                        <small class="text-uppercase font-weight-bold text-danger">Student Name: {{ student.username }}</small>
+                    </div>
+
+                    <p class="text-center">Deleting this Data will remove all associated content and images from our servers.</p>
+
+                    <form method="POST" class="mt-4 d-flex justify-content-around">
+                        {% csrf_token %}
+                        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary btn-animate">Cancel</a>
+                        <button type="submit" class="btn btn-danger btn-animate">Delete Post</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% endblock %}
